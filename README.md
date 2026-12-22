@@ -1,6 +1,29 @@
-# AIP_projectExample
-An example of a mini-project for the course that works with th "But Worse" methodology of semecting a complex topic and selectively approximating parts of it on a budget. In our case, the simple baseline Behavior tree implementation (Part 1) is transformed into a more complex machine learning variant with two examples of it (V1 - clean Python MLP and JSON and V2 - Pytorch NN and ONNX model format)
+# Predator Room Guard AI — Example Mini-Project
 
-##Overview##: A self-contained Unity + Python example mini-project showing how a stealth-room guard can evolve from a reactive behavior tree into neural decision-making without rewriting the underlying navigation layer. The player moves with WASD/Arrows, sprints to generate noise (Left Shift), and perches on or drops from pillars (Space) to break pursuit while guards navigate around cover using NavMeshAgent and Unity's Input System.
+An example Unity + Python mini-project demonstrating how guard AI in a *Batman: Arkham Asylum*-style stealth room can progress from a classical **Behavior Tree** to a **lightweight JSON MLP**, and finally to a **PyTorch-to-ONNX tactical policy**. The idea of the project works with the "But Worse" methodology of developing complex software on a budget, but implementing approximations of the most important parts of the software, even if they do not resemble the archetype completely.
 
+All three AI controllers share the exact same room geometry, `NavMeshAgent` locomotion, stealth/noise rules, and pillar-perching mechanic (`Space`), making it easy to compare architectures side-by-side.
 
+---
+
+## Repository Structure
+
+```text
+.
+├── _PythonTraningScripts/
+│   ├── train_guard_mlp.py              # Version 1: trains 5-input MLP -> flattened JSON weights
+│   └── train_tactical_onnx.py          # Version 2: trains 10-input policy -> ONNX model
+└── Assets/
+    ├── Models/
+    │   └── guard_tactical_policy.onnx  # Exported ONNX policy for Version 2
+    ├── Scenes/
+    │   └── PredatorRoom.unity
+    ├── Scripts/
+    │   ├── PlayerCubeMover.cs          # Movement, sprint noise, and pillar perching
+    │   ├── SimpleGuardBT.cs            # Baseline: reactive Behavior Tree
+    │   ├── NeuralGuardAI.cs            # Version 1: pure C# forward pass (JSON MLP)
+    │   └── TacticalNeuralGuardAI.cs    # Version 2: Unity Inference Engine (ONNX)
+    └── StreamingAssets/
+        └── guard_mlp_weights.json      # Exported flattened weights for Version 1
+
+```

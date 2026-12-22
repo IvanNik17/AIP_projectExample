@@ -2,7 +2,7 @@
 
 An example Unity + Python mini-project demonstrating how guard AI in a *Batman: Arkham Asylum*-style stealth room can progress from a classical **Behavior Tree** to a **lightweight JSON MLP**, and finally to a **PyTorch-to-ONNX tactical policy**. The idea of the project works with the "But Worse" methodology of developing complex software on a budget, but implementing approximations of the most important parts of the software, even if they do not resemble the archetype completely.
 
-![Visual](Images\batmanGif.gif)
+![Visual](Images/batmanGif.gif)
 
 All three AI controllers share the exact same room geometry, `NavMeshAgent` locomotion, stealth/noise rules, and pillar-perching mechanic (`Space`), making it easy to compare architectures side-by-side.
 
